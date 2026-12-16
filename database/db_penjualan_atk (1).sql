@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 15, 2026 at 04:47 PM
+-- Generation Time: Dec 16, 2026 at 05:53 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.16
 
@@ -36,6 +36,17 @@ CREATE TABLE `detail_transaksi` (
   `subtotal` decimal(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `detail_transaksi`
+--
+
+INSERT INTO `detail_transaksi` (`id_detail`, `id_transaksi`, `id_produk`, `jumlah`, `harga`, `subtotal`) VALUES
+(1, 1, 1, 2, 5000.00, 10000.00),
+(2, 2, 2, 5, 3000.00, 15000.00),
+(3, 3, 3, 3, 4000.00, 12000.00),
+(4, 4, 4, 1, 55000.00, 55000.00),
+(5, 5, 5, 4, 5000.00, 20000.00);
+
 -- --------------------------------------------------------
 
 --
@@ -47,6 +58,17 @@ CREATE TABLE `kategori` (
   `nama_kategori` varchar(100) DEFAULT NULL,
   `keterangan` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `kategori`
+--
+
+INSERT INTO `kategori` (`id_kategori`, `nama_kategori`, `keterangan`) VALUES
+(1, 'Buku', 'Berbagai jenis buku tulis'),
+(2, 'Alat Tulis', 'Pulpen, pensil, dan penghapus'),
+(3, 'Kertas', 'Kertas HVS dan kertas warna'),
+(4, 'Perlengkapan Sekolah', 'Peralatan kebutuhan sekolah'),
+(5, 'Perlengkapan Kantor', 'Peralatan kebutuhan kantor');
 
 -- --------------------------------------------------------
 
@@ -60,6 +82,17 @@ CREATE TABLE `pelanggan` (
   `no_hp` varchar(16) DEFAULT NULL,
   `alamat` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `pelanggan`
+--
+
+INSERT INTO `pelanggan` (`id_pelanggan`, `nama_pelanggan`, `no_hp`, `alamat`) VALUES
+(1, 'Andi Saputra', '081234567801', 'Cilacap'),
+(2, 'Dina Putri', '081234567802', 'Purwokerto'),
+(3, 'Rizky Pratama', '081234567803', 'Kroya'),
+(4, 'Salsa Amelia', '081234567804', 'Maos'),
+(5, 'Fajar Nugraha', '081234567805', 'Adipala');
 
 -- --------------------------------------------------------
 
@@ -76,6 +109,17 @@ CREATE TABLE `pembayaran` (
   `status` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `pembayaran`
+--
+
+INSERT INTO `pembayaran` (`id_pembayaran`, `id_transaksi`, `tanggal_pembayaran`, `metode`, `jumlah_bayar`, `status`) VALUES
+(1, 1, '2026-12-15 09:05:00', 'Tunai', 10000.00, 'Lunas'),
+(2, 2, '2026-12-15 10:05:00', 'QRIS', 15000.00, 'Lunas'),
+(3, 3, '2026-12-15 11:05:00', 'Tunai', 12000.00, 'Lunas'),
+(4, 4, '2026-12-16 09:35:00', 'Transfer', 55000.00, 'Lunas'),
+(5, 5, '2026-12-16 13:05:00', 'Tunai', 20000.00, 'Lunas');
+
 -- --------------------------------------------------------
 
 --
@@ -89,6 +133,17 @@ CREATE TABLE `pengguna` (
   `password` varchar(20) DEFAULT NULL,
   `level` enum('Admin','Kasir') DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `pengguna`
+--
+
+INSERT INTO `pengguna` (`id_pengguna`, `nama_pengguna`, `username`, `password`, `level`) VALUES
+(1, 'Nabila', 'admin', 'nabila123', 'Admin'),
+(2, 'Intan', 'intan', 'intan123', 'Kasir'),
+(3, 'Rahma', 'rahma', 'rahma123', 'Kasir'),
+(4, 'Budi', 'budi', 'budi123', 'Kasir'),
+(5, 'Sinta', 'sinta', 'sinta123', 'Admin');
 
 -- --------------------------------------------------------
 
@@ -106,6 +161,17 @@ CREATE TABLE `produk` (
   `stok` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `produk`
+--
+
+INSERT INTO `produk` (`id_produk`, `id_kategori`, `id_supplier`, `nama_produk`, `merek`, `harga`, `stok`) VALUES
+(1, 1, 1, 'Buku Tulis 38 Lembar', 'Sinar Dunia', 5000.00, 100),
+(2, 2, 2, 'Pulpen Hitam', 'Standard', 3000.00, 150),
+(3, 2, 3, 'Pensil 2B', 'Faber-Castell', 4000.00, 80),
+(4, 3, 5, 'Kertas HVS A4', 'PaperOne', 55000.00, 30),
+(5, 4, 4, 'Penggaris 30 cm', 'Butterfly', 5000.00, 60);
+
 -- --------------------------------------------------------
 
 --
@@ -118,6 +184,17 @@ CREATE TABLE `supplier` (
   `no_hp` varchar(16) DEFAULT NULL,
   `alamat` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `supplier`
+--
+
+INSERT INTO `supplier` (`id_supplier`, `nama_supplier`, `no_hp`, `alamat`) VALUES
+(1, 'PT Sumber ATK', '081111111101', 'Cilacap'),
+(2, 'CV Berkah Stationery', '081111111102', 'Purwokerto'),
+(3, 'Toko Mitra ATK', '081111111103', 'Kroya'),
+(4, 'PT Pena Nusantara', '081111111104', 'Bandung'),
+(5, 'CV Kertas Jaya', '081111111105', 'Semarang');
 
 -- --------------------------------------------------------
 
@@ -132,6 +209,17 @@ CREATE TABLE `transaksi` (
   `tanggal_transaksi` datetime DEFAULT CURRENT_TIMESTAMP,
   `total_harga` decimal(12,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `transaksi`
+--
+
+INSERT INTO `transaksi` (`id_transaksi`, `id_pengguna`, `id_pelanggan`, `tanggal_transaksi`, `total_harga`) VALUES
+(1, 2, 1, '2026-12-15 09:00:00', 10000.00),
+(2, 3, 2, '2026-12-15 10:00:00', 15000.00),
+(3, 2, 3, '2026-12-15 11:00:00', 12000.00),
+(4, 4, 4, '2026-12-16 09:30:00', 55000.00),
+(5, 3, 5, '2026-12-16 13:00:00', 20000.00);
 
 --
 -- Indexes for dumped tables
@@ -200,49 +288,49 @@ ALTER TABLE `transaksi`
 -- AUTO_INCREMENT for table `detail_transaksi`
 --
 ALTER TABLE `detail_transaksi`
-  MODIFY `id_detail` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_detail` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `kategori`
 --
 ALTER TABLE `kategori`
-  MODIFY `id_kategori` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_kategori` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `pelanggan`
 --
 ALTER TABLE `pelanggan`
-  MODIFY `id_pelanggan` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pelanggan` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `pembayaran`
 --
 ALTER TABLE `pembayaran`
-  MODIFY `id_pembayaran` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pembayaran` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `pengguna`
 --
 ALTER TABLE `pengguna`
-  MODIFY `id_pengguna` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pengguna` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `produk`
 --
 ALTER TABLE `produk`
-  MODIFY `id_produk` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_produk` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `supplier`
 --
 ALTER TABLE `supplier`
-  MODIFY `id_supplier` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_supplier` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `transaksi`
 --
 ALTER TABLE `transaksi`
-  MODIFY `id_transaksi` int NOT NULL AUTO_INCREMENT;
+  MODIFY `id_transaksi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
