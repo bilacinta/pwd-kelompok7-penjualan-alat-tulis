@@ -6,7 +6,7 @@
     <title>Login</title>
 </head>
 <body>
-    <form action="proses/login.php" method="POST">
+    <form action="proses/proses_login.php" method="POST">
         <label>Username</label><br>
         <input type="text" name="username" required autofocus>
         <br><br>
