@@ -1,10 +1,10 @@
 <?php 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header ("Location: data.php");
+    header ("Location: ../pelanggan/data.php");
     exit;
 }
 
-require_once "koneksi.php";
+require_once "../koneksi.php";
 
 $aksi           = isset($_POST['aksi']) ? $_POST['aksi'] : '';
 $nama_pelanggan = isset($_POST['nama_pelanggan']) ? trim($_POST['nama_pelanggan']) : '';
@@ -54,7 +54,7 @@ if (empty($errors)) {
         mysqli_close($koneksi);
 
         if($berhasil) {
-            header("Location: data.php?status=sukses");
+            header("Location: ../pelanggan/data.php?status=sukses");
             exit;
         }
     } elseif ($aksi === "edit") {
@@ -78,7 +78,7 @@ if (empty($errors)) {
         mysqli_close($koneksi);
 
         if ($berhasil) {
-            header("Location: data.php?status=sukses");
+            header("Location: ../pelanggan/data.php?status=sukses");
             exit;
         }
     }
