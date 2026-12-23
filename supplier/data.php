@@ -43,9 +43,10 @@ $hasil = mysqli_query($koneksi, "SELECT * FROM supplier ORDER BY id_supplier ASC
                     <td><?=htmlspecialchars($row['alamat']); ?></td>
                     <td><a href="edit.php?id=<?= $row['id_supplier']; ?>">Edit</a></td>
                     <td>
-                        <form action="hapus.php" method="POST" onsubmit="return confirm('Yakin ingin menghapus data supplier ini?)";></form>
+                        <form action="hapus.php" method="POST" onsubmit="return confirm('Yakin ingin menghapus data supplier ini?');">
                             <input type="hidden" name="id_supplier" value="<?= $row['id_supplier']; ?>">
                             <button type="submit">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             <?php } ?>
