@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once "../config/koneksi.php";
+require_once "../koneksi.php";
 
-$hasil = mysqli_query($koneksi, "SELECT * FROM pelanggan ORDER BY id_pelanggan DESC");
+$hasil = mysqli_query($koneksi, "SELECT * FROM pelanggan ORDER BY id_pelanggan ASC");
 
 if (!$hasil) {
     die("Query gagal dijalankan: " . mysqli_error($koneksi));
@@ -14,8 +14,7 @@ if (!$hasil) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Pelanggan</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/pelanggan.css">
+
 </head>
 <body>
     <h2>Data Pelanggan</h2>
@@ -66,6 +65,5 @@ if (!$hasil) {
         </tbody>
     </table>
 
-    <script src="../assets/js/pelanggan.js"></script>
 </body>
 </html>
