@@ -35,7 +35,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         <br><br>
 
         <button type="submit">Simpan</button>
-        <a href="index.php">Kembali</a>
+        <a href="data.php">Kembali</a>
     </form>
 
     <script src="../assets/js/pelanggan.js"></script>
