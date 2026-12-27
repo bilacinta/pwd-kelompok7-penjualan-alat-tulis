@@ -18,7 +18,7 @@ if (!$hasil) {
 </head>
 <body>
     <h2>Data Produk</h2>
-    <p><a href="tambah.php"></a></p>
+    <p><a href="tambah.php">Tambah Produk</a></p>
 
     <?php if (isset($_GET['status']) && $_GET['status'] === 'sukses') {?>
         <p style="color: green;"><strong>Data produk berhasil diproses!</strong></p>
@@ -49,9 +49,10 @@ if (!$hasil) {
                     <td><?= htmlspecialchars($row['stok']); ?></td>
                     <td><a href="edit.php?id=<?= $row['id_produk']; ?>">Edit</a></td>
                     <td>
-                        <form action="hapus.php" method="POST" onsubmit="return confrim('Yakin ingin menghapus data produk ini?');"></form>
+                        <form action="hapus.php" method="POST" onsubmit="return confirm('Yakin ingin menghapus data produk ini?');">
                             <input type="hidden" name="id_produk" value="<?= $row['id_produk']; ?>">
                             <button type="submit">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             <?php } ?>
