@@ -21,7 +21,7 @@ if (empty($nama_pelanggan)) {
 
 if (empty($no_hp)) {
     $errors[] = "Nomor HP tidak boleh kosong.";
-} elseif (strlen($no_hp) > 100) {
+} elseif (!ctype_digit($no_hp) > 100) {
     $errors[] = "Nomor HP hanya boleh berisi angka.";
 } elseif (strlen($no_hp) < 10 || strlen($no_hp) > 16) {
     $errors[] = "Nomor HP harus antara 10 sampai 16 digit.";
@@ -60,11 +60,11 @@ if (empty($errors)) {
     } elseif ($aksi === "edit") {
         $id_pelanggan = isset($_POST['id_pelanggan']) ? (int)$_POST['id_pelanggan'] : 0;
 
-        $sql = "UPDATE pelanggan SET nama_pelanggan, = ?, no_hp = ?, alamat = ? WHERE id_pelanggan = ?";
+        $sql = "UPDATE pelanggan SET nama_pelanggan = ?, no_hp = ?, alamat = ? WHERE id_pelanggan = ?";
         $stmt = mysqli_prepare($koneksi, $sql);
 
         if ($stmt) {
-            mysqli_stmt_bind_param($stmt, "sssi", $nama_pelanggan, $no_hp, $almat, $id_pelanggan);
+            mysqli_stmt_bind_param($stmt, "sssi", $nama_pelanggan, $no_hp, $alamat, $id_pelanggan);
             if (mysqli_stmt_execute($stmt)) {
                 $berhasil = true;
             } else {
